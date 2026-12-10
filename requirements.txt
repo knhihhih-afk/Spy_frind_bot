@@ -1,0 +1,14 @@
+python-telegram-bot>=20.0
+aiohttp
+pycryptodome
+urllib3
+protobuf
+requests
+PyJWT
+protobuf-decoder
+httpx
+google_play_scraper
+yt-dlp[default]
+imageio-ffmpeg
+edge-tts
+gTTS
