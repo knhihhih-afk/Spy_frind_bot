@@ -212,6 +212,14 @@ def _free_nokey(text):
 def _ask_sync(text):
     """يجرب 3 مفاتيح بنفس الوقت، وأول رد ناجح يفوز (أسرع وما يتأثر ببطء مفتاح واحد)"""
     import concurrent.futures as cf
+    try:                                           # Dusk AI أول مزود (إعداداته في dusk_ai_config.json)
+        import dusk_ai
+        if dusk_ai.enabled():
+            out = _clean(dusk_ai.ask(text, SYSTEM, TIMEOUT))
+            if out:
+                return out
+    except Exception as e:
+        print(f"[AI] dusk failed: {type(e).__name__}: {str(e)[:150]}", flush=True)
     keys = load_keys()
     now = time.time()
     cands = []
