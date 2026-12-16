@@ -26,14 +26,14 @@ except Exception:                         # اختياري: للاسم والك�
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 log = logging.getLogger("login")
 
-LOGIN_KEY = b"Yg&tc%DEuh6%Zc^8"
-LOGIN_IV = b"6oyZDr22E3ychjM%"
+LOGIN_KEY = b"4>!?DMF*4U+:T$.4"
+LOGIN_IV = b"tru1*eN!tIC.b}j~"
 AES_KEY, AES_IV = LOGIN_KEY, LOGIN_IV
 LOGIN_SERVERS = ["https://loginbp.ppmainecoonghj.com/"]
 
 # حالة النسخة (تتحدث من سيرفر الإصدارات وتنحفظ 10 دقايق)
 login_url = LOGIN_SERVERS[0]
-ob = "OB55"
+ob = "OB56"
 verr = None
 host = "loginbp.ppmainecoonghj.com"
 _ver_ts = 0.0
@@ -49,7 +49,7 @@ def update_version(force=False):
         d = gp("com.dts.freefireth", lang="en", country="ME")
         version = d["version"]
     except Exception:
-        version = "1.132.1"
+        version = "1.135.2"
     try:
         x = requests.get(
             "https://version.ggwhitehawk.com/live/ver.php"
@@ -66,7 +66,7 @@ def update_version(force=False):
         host = login_url.split("https://", 1)[1].split("/", 1)[0]
     except Exception:
         login_url = LOGIN_SERVERS[0]
-        ob = "OB55"
+        ob = "OB56"
         verr = version
         host = "loginbp.ppmainecoonghj.com"
     _ver_ts = time.time()
@@ -131,7 +131,7 @@ def build_login_payload(access_token, open_id):
     P = {}
     P[3] = time.strftime("%Y-%m-%d %H:%M:%S"); P[4] = "free fire"; P[5] = 1
     ver = os.environ.get("LOGIN_VERSION", "").strip()
-    P[7] = (verr or "1.132.9") if ver.lower() == "auto" else (ver or "1.132.9")
+    P[7] = (verr or "1.135.2") if ver.lower() == "auto" else (ver or "1.135.2")
     P[8] = "Android OS 14 / API-34 (UP1A.231005.007/V816.0.15.0.UNQMIXM)"
     P[9] = "Handheld"; P[10] = "Grameenphone"; P[11] = "CarrierDataNetwork"
     P[12] = 1666; P[13] = 750; P[14] = "352"; P[15] = "ARM64 FP ASIMD AES | 2400 | 8"
